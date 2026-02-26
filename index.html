@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Home Arduino Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* Global */
+body { margin:0; font-family:'Poppins',sans-serif; background:#0f2027; color:white; overflow-x:hidden; }
+header { text-align:center; padding:20px; background:linear-gradient(90deg,#4e54c8,#8f94fb); font-size:2rem; font-weight:700; }
+.container { max-width:1000px; margin:20px auto; padding:10px; }
+
+/* Card style */
+.card { background:rgba(255,255,255,0.08); margin:30px 0; padding:30px; border-radius:18px; backdrop-filter:blur(10px); transition:0.5s; }
+.card:hover { transform:translateY(-7px); box-shadow:0 0 30px #00f2ff; }
+.card h2 { color:#00f2ff; margin-bottom:15px; text-align:center; }
+
+/* Toggle & Power Meter */
+.toggle-container { display:flex; justify-content:space-around; margin:20px 0; }
+.toggle { text-align:center; }
+.toggle input { display:none; }
+.toggle label { width:60px; height:30px; background:#444; border-radius:30px; display:block; position:relative; cursor:pointer; transition:0.3s; }
+.toggle label::after { content:''; width:26px; height:26px; background:#00f2ff; border-radius:50%; position:absolute; top:2px; left:2px; transition:0.3s; }
+.toggle input:checked + label::after { left:32px; }
+
+/* Lights glow effect */
+.light-img { width:80px; transition:0.3s; margin:0 auto; display:block; }
+.light-img.on { filter: drop-shadow(0 0 20px #ffdd59); }
+
+/* Fan rotation */
+#fanImg { transition: transform 0.3s; display:block; margin:20px auto; }
+#fanImg.on { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Power meter */
+.power-meter{width:80%;margin:15px auto;height:20px;background:#333;border-radius:10px;overflow:hidden;}
+.power-fill{height:100%;width:0%;background:#00f2ff;transition:0.5s ease;}
+
+/* Iframe */
+iframe { border:2px solid #00f2ff; border-radius:12px; display:block; margin:20px auto; }
+
+footer{ text-align:center; padding:25px; background:rgba(0,0,0,0.7); font-weight:600; }
+</style>
+</head>
+<body>
+
+<header>🤖 Smart Home Arduino Project — DHIYOOF AHAMMED ACHAMBATTU</header>
+<div class="container">
+
+  <!-- About -->
+  <div class="card">
+    <h2>About The Project</h2>
+    <p>This Smart Home system uses <strong>Arduino Uno R3</strong> with LEDs, fan simulation, and relays. Control your smart home with interactive toggles, a live power meter, and see the Arduino behavior in the embedded simulation.</p>
+  </div>
+
+  <!-- Technologies -->
+  <div class="card">
+    <h2>Technologies Used</h2>
+    <ul>
+      <li>Arduino Uno R3</li>
+      <li>Relay Modules</li>
+      <li>LEDs & Fan Simulation</li>
+      <li>Interactive Arduino Simulator (Wokwi)</li>
+      <li>GitHub Pages for Hosting</li>
+    </ul>
+  </div>
+
+  <!-- Arduino Simulation -->
+  <div class="card">
+    <h2>Arduino Smart Home Simulation</h2>
+    <iframe width="800" height="450" src="https://wokwi.com/projects/embed/457020044726519809" frameborder="0" allowfullscreen></iframe>
+    <p style="text-align:center;">Interactive Arduino Smart Home Simulation</p>
+  </div>
+
+  <!-- Demo Video -->
+  <div class="card">
+    <h2>Arduino Smart Home Demo Video</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/lEXQ9w1z7Aw" frameborder="0" allowfullscreen></iframe>
+    <p style="text-align:center;">Watch the Arduino Smart Home demonstration video</p>
+  </div>
+
+  <!-- Circuit Diagram -->
+  <div class="card">
+    <h2>Circuit Diagram</h2>
+    <img src="assets/diagram.png" alt="Circuit Diagram" width="700">
+    <p style="text-align:center;">Smart Home Wiring Diagram</p>
+  </div>
+
+  <!-- Controls + Power Meter -->
+  <div class="card">
+    <h2>Lights & Fan Control + Power Meter</h2>
+    <div class="toggle-container">
+      <div class="toggle">
+        <input type="checkbox" id="d1">
+        <label for="d1"></label>
+        <span>Light 1</span>
+        <img src="assets/light.png" id="light1Img" class="light-img">
+      </div>
+      <div class="toggle">
+        <input type="checkbox" id="d2">
+        <label for="d2"></label>
+        <span>Light 2</span>
+        <img src="assets/light.png" id="light2Img" class="light-img">
+      </div>
+      <div class="toggle">
+        <input type="checkbox" id="d3">
+        <label for="d3"></label>
+        <span>Fan</span>
+        <img src="assets/fan.png" id="fanImg">
+      </div>
+    </div>
+    <div class="power-meter">
+      <div class="power-fill" id="powerFill"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2026 DHIYOOF AHAMMED ACHAMBATTU | Arduino Uno R3 Smart Home</footer>
+
+<script>
+// Power meter
+const fill = document.getElementById('powerFill');
+const toggles = document.querySelectorAll('.toggle input');
+const light1Img = document.getElementById('light1Img');
+const light2Img = document.getElementById('light2Img');
+const fanImg = document.getElementById('fanImg');
+
+function updatePower() {
+  let count = 0;
+  toggles.forEach(c => { if(c.checked) count++; });
+  fill.style.width = ((count / toggles.length) * 100) + '%';
+  
+  // Lights glow
+  light1Img.classList.toggle('on', document.getElementById('d1').checked);
+  light2Img.classList.toggle('on', document.getElementById('d2').checked);
+  
+  // Fan rotate
+  fanImg.classList.toggle('on', document.getElementById('d3').checked);
+}
+
+toggles.forEach(c => c.addEventListener('change', updatePower));
+</script>
+
+</body>
+</html>
